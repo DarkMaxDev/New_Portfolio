@@ -868,6 +868,83 @@ export function AdminPanelModal({
                     onChange={(e) => setProjForm({ ...projForm, repoUrl: e.target.value })}
                     className="rounded-xl border border-zinc-800 bg-black/70 px-4 py-3 text-sm text-white"
                   />
+                  {/* Sección de Changelogs */}
+                <div className="space-y-2 rounded-xl border border-zinc-800 bg-black/40 p-3">
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span>Changelogs</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setProjForm({
+                          ...projForm,
+                          changelogs: [
+                            ...(projForm.changelogs || []),
+                            { version: '', date: new Date().toISOString().slice(0, 10), note: '' },
+                          ],
+                        })
+                      }
+                      className="rounded-lg border border-zinc-700 px-2.5 py-1 text-xs text-zinc-200 transition hover:bg-zinc-800"
+                    >
+                      + Añadir
+                    </button>
+                  </div>
+
+                  {(projForm.changelogs || []).map((c: any, i: number) => (
+                    <div key={i} className="grid grid-cols-[80px_130px_1fr_auto] items-center gap-2">
+                      <input
+                        placeholder="v1.0"
+                        value={c.version || ''}
+                        onChange={(e) =>
+                          setProjForm({
+                            ...projForm,
+                            changelogs: (projForm.changelogs || []).map((item: any, j: number) =>
+                              j === i ? { ...item, version: e.target.value } : item
+                            ),
+                          })
+                        }
+                        className="rounded-lg border border-zinc-800 bg-black/70 px-2.5 py-2 text-xs text-white"
+                      />
+                      <input
+                        type="date"
+                        value={c.date ? c.date.slice(0, 10) : ''}
+                        onChange={(e) =>
+                          setProjForm({
+                            ...projForm,
+                            changelogs: (projForm.changelogs || []).map((item: any, j: number) =>
+                              j === i ? { ...item, date: e.target.value } : item
+                            ),
+                          })
+                        }
+                        className="rounded-lg border border-zinc-800 bg-black/70 px-2.5 py-2 text-xs text-white"
+                      />
+                      <input
+                        placeholder="Nota del cambio"
+                        value={c.note || ''}
+                        onChange={(e) =>
+                          setProjForm({
+                            ...projForm,
+                            changelogs: (projForm.changelogs || []).map((item: any, j: number) =>
+                              j === i ? { ...item, note: e.target.value } : item
+                            ),
+                          })
+                        }
+                        className="rounded-lg border border-zinc-800 bg-black/70 px-2.5 py-2 text-xs text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setProjForm({
+                            ...projForm,
+                            changelogs: (projForm.changelogs || []).filter((_: any, j: number) => j !== i),
+                          })
+                        }
+                        className="rounded-lg px-2 py-2 text-xs text-red-400 transition hover:bg-red-500/10"
+                      >
+                        Quitar
+                      </button>
+                    </div>
+                  ))}
+                </div>
                 </div>
                 <button
                   type="submit"
